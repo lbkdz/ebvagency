@@ -14,8 +14,8 @@
   }
   function loadScript(src, cb) { var s = document.createElement('script'); s.src = src; s.onload = cb; document.head.appendChild(s); }
   function fallback() {
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'vendor/leaflet/leaflet.css'; document.head.appendChild(l);
-    loadScript('vendor/leaflet/leaflet.js', function () { loadScript('map-leaflet.js'); });
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'leaflet.css'; document.head.appendChild(l);
+    loadScript('leaflet.js', function () { loadScript('map-leaflet.js'); });
   }
   if (typeof maplibregl === 'undefined' || !hasWebGL()) { fallback(); return; }
 
