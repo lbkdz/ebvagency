@@ -18,7 +18,7 @@
     fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ access_key: '4976c216-4111-44aa-ac63-5a25d5d3dfef', subject: 'New Project Inquiry from ' + data.name, from_name: data.name, replyto: data.email, name: data.name, email: data.email, phone: data.phone || 'N/A', service: data.service || 'N/A', message: data.message, redirect: false })
+      body: JSON.stringify({ access_key: '2b3f44d7-cdd6-4f09-a505-7517d2d55aeb', subject: 'New Project Inquiry from ' + data.name, from_name: data.name, replyto: data.email, name: data.name, email: data.email, phone: data.phone || 'N/A', service: data.service || 'N/A', message: data.message, redirect: false })
     }).then(function(r) { return r.json(); }).then(function(res) {
       if (res.success) { contactForm.style.display = 'none'; formSuccess.style.display = 'block'; setTimeout(closeModal, 3000); }
       else { submitBtn.textContent = 'Try again'; submitBtn.disabled = false; }
