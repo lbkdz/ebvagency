@@ -198,8 +198,11 @@
 (function () {
   const bands = document.querySelectorAll('.svc-band');
   if (!bands.length) return;
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   bands.forEach(band => {
     band.querySelector('.svc-band-row').addEventListener('click', () => {
+      // Bands that link to a page (e.g. Digital & Media) navigate on desktop; on touch they expand first
+      if (band.dataset.href && canHover) { window.location.href = band.dataset.href; return; }
       const isOpen = band.classList.contains('open');
       bands.forEach(b => b.classList.remove('open'));
       if (!isOpen) band.classList.add('open');
@@ -221,6 +224,8 @@
     '.cta-btn',
     '.footer-logo',
     '.footer-tagline',
+    '.media-city-head',
+    '.media-lead',
   ];
 
   /* Groups — siblings stagger by `gap` ms */
@@ -229,6 +234,7 @@
     { sel: '.stat-item',     gap: 100, type: 'up'    },
     { sel: '.process-step',  gap: 100, type: 'left'  },
     { sel: '.team-card',     gap: 110, type: 'scale' },
+    { sel: '.media-card, .media-tile', gap: 110, type: 'up' },
   ];
 
   function init(el, type, delayMs) {

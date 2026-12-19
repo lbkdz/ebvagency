@@ -27,7 +27,7 @@
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%23111'/><text x='50%25' y='62%25' font-size='52' font-family='Georgia,serif' font-weight='bold' fill='white' text-anchor='middle'>E</text></svg>" />
 
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=48" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet" />
@@ -41,6 +41,7 @@
 <!-- Mobile Menu -->
 <div class="nav-mobile" id="navMobile">
   <a href="#services" class="nav-mobile-link">Services</a>
+  <a href="media.html" class="nav-mobile-link">Media</a>
   <a href="#work" class="nav-mobile-link">Work</a>
   <a href="#about" class="nav-mobile-link">About</a>
   <button class="btn btn-primary open-modal nav-mobile-cta">Start a Project</button>
@@ -57,6 +58,7 @@
   </a>
   <div class="nav-links">
     <a href="#services" class="nav-link">Services</a>
+    <a href="media.html" class="nav-link">Media</a>
     <a href="#work" class="nav-link">Work</a>
     <a href="#about" class="nav-link">About</a>
   </div>
@@ -119,7 +121,7 @@
   </div>
   <div class="svc-mega">
 
-    <div class="svc-band">
+    <div class="svc-band" data-href="media.html">
       <div class="svc-band-bg" aria-hidden="true">01</div>
       <div class="svc-band-row">
         <span class="svc-band-num">01</span>
@@ -136,6 +138,7 @@
             <li>SEO &amp; Content</li>
             <li>AI-Generated Assets</li>
           </ul>
+          <a href="media.html" class="svc-band-link">View media placements <span>→</span></a>
         </div>
       </div>
     </div>
@@ -382,7 +385,7 @@
       </div>
       <p class="footer-tagline">Born in Paris · Based in Dubai</p>
       <div class="footer-contact">
-        <a href="tel:+971585368644">+971 58 536 8644</a>
+        <a href="tel:+971585417051">+971 58 541 7051</a>
         <span>·</span>
         <a href="mailto:Sales@ebvagency.com">Sales@ebvagency.com</a>
       </div>
@@ -399,6 +402,7 @@
     </div>
     <nav class="footer-nav">
       <a href="#services" class="footer-nav-link">Services</a>
+      <a href="media.html" class="footer-nav-link">Media</a>
       <a href="#work" class="footer-nav-link">Work</a>
       <a href="#about" class="footer-nav-link">About</a>
       <a href="#" class="footer-nav-link open-modal">Start a Project</a>
@@ -410,7 +414,7 @@
 </footer>
 
 <!-- WhatsApp Float -->
-<a href="https://wa.me/971585368644" target="_blank" rel="noopener" class="whatsapp-float" aria-label="WhatsApp">
+<a href="https://wa.me/971585417051" target="_blank" rel="noopener" class="whatsapp-float" aria-label="WhatsApp">
   <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
 </a>
 
@@ -468,35 +472,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script> -->
 
 <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-<script src="script.js?v=5"></script>
-<script>
-(function() {
-  var modal = document.getElementById('contactModal');
-  var modalClose = document.getElementById('modalClose');
-  var contactForm = document.getElementById('contactForm');
-  var formSuccess = document.getElementById('formSuccess');
-  function openModal() { modal.classList.add('active'); document.body.style.overflow = 'hidden'; }
-  function closeModal() { modal.classList.remove('active'); document.body.style.overflow = ''; }
-  document.querySelectorAll('.open-modal').forEach(function(btn) { btn.addEventListener('click', openModal); });
-  modalClose.addEventListener('click', closeModal);
-  modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
-  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
-  contactForm.addEventListener('submit', function(e) {
-    e.preventDefault();
-    var submitBtn = contactForm.querySelector('.modal-submit');
-    submitBtn.textContent = 'Sending…';
-    submitBtn.disabled = true;
-    var data = Object.fromEntries(new FormData(contactForm));
-    fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ access_key: '4976c216-4111-44aa-ac63-5a25d5d3dfef', subject: 'New Project Inquiry from ' + data.name, from_name: data.name, replyto: data.email, name: data.name, email: data.email, phone: data.phone || 'N/A', service: data.service || 'N/A', message: data.message, redirect: false })
-    }).then(function(r) { return r.json(); }).then(function(res) {
-      if (res.success) { contactForm.style.display = 'none'; formSuccess.style.display = 'block'; setTimeout(closeModal, 3000); }
-      else { submitBtn.textContent = 'Try again'; submitBtn.disabled = false; }
-    }).catch(function() { submitBtn.textContent = 'Try again'; submitBtn.disabled = false; });
-  });
-})();
-</script>
+<script src="script.js?v=7"></script>
+<script src="modal.js"></script>
 </body>
 </html>

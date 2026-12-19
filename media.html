@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media Placements — EBV Agency Dubai</title>
+  <meta name="description" content="Premium out-of-home and digital media placements across Dubai and Abu Dhabi — DIFC, Sheikh Zayed Road, private jet terminals and The Galleria. Planned and bought by EBV Agency." />
+  <link rel="canonical" href="https://www.ebv.agency/media.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.ebv.agency/media.html" />
+  <meta property="og:title" content="Media Placements — EBV Agency" />
+  <meta property="og:description" content="Premium OOH and digital placements across Dubai and Abu Dhabi." />
+  <meta property="og:image" content="https://www.ebv.agency/media/al-bateen.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%23111'/><text x='50%25' y='62%25' font-size='52' font-family='Georgia,serif' font-weight='bold' fill='white' text-anchor='middle'>E</text></svg>" />
+
+  <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css" />
+  <link rel="stylesheet" href="styles.css?v=48" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet" />
+</head>
+<body class="media-page">
+
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Mobile Menu -->
+<div class="nav-mobile" id="navMobile">
+  <a href="index.html#services" class="nav-mobile-link">Services</a>
+  <a href="media.html" class="nav-mobile-link">Media</a>
+  <a href="index.html#work" class="nav-mobile-link">Work</a>
+  <a href="index.html#about" class="nav-mobile-link">About</a>
+  <button class="btn btn-primary open-modal nav-mobile-cta">Start a Project</button>
+</div>
+
+<!-- Nav -->
+<nav class="nav" id="mainNav">
+  <a href="index.html" class="nav-logo">
+    <span class="logo-ebv">EBV</span>
+    <div class="logo-wordmark">
+      <span class="logo-name">Agency</span>
+      <span class="logo-sub">Events &amp; Management</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html#services" class="nav-link">Services</a>
+    <a href="media.html" class="nav-link active">Media</a>
+    <a href="index.html#work" class="nav-link">Work</a>
+    <a href="index.html#about" class="nav-link">About</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-cta open-modal">Start a Project</button>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Intro -->
+<header class="media-hero">
+  <p class="media-crumb"><a href="index.html#services">Services</a> <span>/</span> Digital &amp; Media</p>
+  <h1 class="media-title">
+    <span class="hero-line-mask"><span class="hero-line" style="animation-delay:.3s">Media</span></span>
+    <span class="hero-line-mask"><span class="hero-line hero-line-outline" style="animation-delay:.44s">Placements.</span></span>
+  </h1>
+  <div class="media-hero-bottom">
+    <p class="media-lead">Billboards, roadside screens and private-aviation terminals — the places where the UAE and Saudi Arabia’s most valuable audiences actually are. We plan, negotiate and run the buy.</p>
+    <div class="media-country">
+      <label for="mediaCountry">Select a country or city</label>
+      <div class="media-country-select">
+        <select id="mediaCountry" aria-controls="dubai abu-dhabi saudi-arabia">
+          <optgroup label="United Arab Emirates">
+            <option value="uae" selected>All UAE</option>
+            <option value="dubai">Dubai</option>
+            <option value="abu-dhabi">Abu Dhabi</option>
+          </optgroup>
+          <optgroup label="Saudi Arabia">
+            <option value="ksa">Saudi Arabia</option>
+          </optgroup>
+        </select>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="media-city" id="dubai" data-country="uae">
+  <div class="media-city-head">
+    <h2>Dubai</h2>
+  </div>
+  <div class="media-map" id="map-dubai" data-style="flat" role="region" aria-label="Map of Dubai placements"></div>
+  <div class="media-grid">
+
+    <article class="media-card" id="boulevard-point" data-lat="25.1950" data-lng="55.2745" data-placement="Dubai — Boulevard Point 3D Screen">
+      <div class="media-photo"><img src="media/boulevard-point.jpg" alt="Curved 3D LED screen at the base of Boulevard Point, Downtown Dubai, showing a Cartier panther campaign" loading="lazy" decoding="async" /></div>
+      <div class="media-body">
+        <p class="media-tag">3D Billboard · Downtown Dubai</p>
+        <h3>Boulevard Point 3D Screen</h3>
+        <p class="media-desc">A curved outdoor LED display at the base of the Boulevard Point tower on Sheikh Mohammed bin Rashid Boulevard, built for bold 3D anamorphic creative as well as full-motion video.</p>
+        <dl class="media-stats">
+          <div><dt>14.6 × 8.2 m</dt><dd>Display dimensions</dd></div>
+          <div><dt>24/7</dt><dd>Operating hours</dd></div>
+          <div><dt>3D</dt><dd>Anamorphic content, curved LED</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="media-card" id="dubai-mall-bridge" data-lat="25.2" data-lng="55.2768" data-placement="Dubai — Dubai Mall Bridge Screen">
+      <div class="media-photo"><img src="media/bridge-led-screen.jpg" alt="Large LED screen mounted on a pedestrian bridge above a Dubai road, with a bus passing beneath" loading="lazy" decoding="async" /></div>
+      <div class="media-body">
+        <p class="media-tag">Bridge · Downtown Dubai</p>
+        <h3>Dubai Mall Bridge Screen</h3>
+        <p class="media-desc">A large full-motion LED screen on the bridge beside The Dubai Mall, facing the road and pavement traffic of Downtown Dubai.</p>
+        <dl class="media-stats">
+          <div><dt>111M+</dt><dd>Visitors to The Dubai Mall in 2024</dd></div>
+          <div><dt>Full-motion</dt><dd>LED video, bridge-mounted</dd></div>
+          <div><dt>On request</dt><dd>Screen size &amp; traffic data</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="media-card" id="dubai-jawhara" data-lat="25.2193" data-lng="55.2817" data-placement="Dubai — The Dubai Jawhara">
+      <div class="media-photo"><img src="media/backlite/dubai-jawhara.jpg" alt="The Dubai Jawhara landmark display on Sheikh Zayed Road with the Dubai skyline behind" loading="lazy" decoding="async" /></div>
+      <div class="media-body">
+        <p class="media-tag">Landmark Series · Sheikh Zayed Road</p>
+        <h3>The Dubai Jawhara</h3>
+        <p class="media-desc">A one-of-a-kind display on the Golden Boulevard of Sheikh Zayed Road, between the World Trade Centre and Dubai Mall, directly opposite the Museum of the Future.</p>
+        <dl class="media-stats">
+          <div><dt>Golden Blvd</dt><dd>Sheikh Zayed Road</dd></div>
+          <div><dt>Opposite</dt><dd>Museum of the Future</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="media-card" id="dubai-gateway" data-lat="25.204" data-lng="55.2725" data-placement="Dubai — The Dubai Gateway">
+      <div class="media-photo"><img src="media/backlite/dubai-gateway.jpg" alt="The Dubai Gateway structure on Sheikh Zayed Road with a fashion advert and the skyline behind" loading="lazy" decoding="async" /></div>
+      <div class="media-body">
+        <p class="media-tag">Landmark Series · Sheikh Zayed Road</p>
+        <h3>The Dubai Gateway</h3>
+        <p class="media-desc">The final point of influence before The Dubai Mall — striking structures that mirror the skyline and form a commanding entryway to the Golden Boulevard.</p>
+        <dl class="media-stats">
+          <div><dt>Last stop</dt><dd>Before The Dubai Mall</dd></div>
+          <div><dt>Daily</dt><dd>Thousands of commuters and visitors</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="media-card" id="the-oryx" data-placement="Dubai — The Oryx">
+      <div class="media-photo"><img src="media/backlite/the-oryx.jpg" alt="The Oryx digital screen on Sheikh Zayed Road showing a fragrance advert" loading="lazy" decoding="async" /></div>
+      <div class="media-body">
+        <p class="media-tag">Landmark Series · Digital</p>
+        <h3>The Oryx</h3>
+        <p class="media-desc">A pinnacle of digital out-of-home innovation in the heart of Dubai on Sheikh Zayed Road, with avant-garde features and unparalleled exposure for brand association.</p>
+        <dl class="media-stats">
+          <div><dt>DOOH</dt><dd>Digital screen</dd></div>
+          <div><dt>Sheikh Zayed Rd</dt><dd>Heart of Dubai</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="media-card" id="triple-crown-dubai" data-placement="Dubai — The Triple Crown">
+      <div class="media-photo"><img src="media/backlite/triple-crown-dubai.jpg" alt="The Triple Crown billboard structure beside Sheikh Zayed Road in Dubai" loading="lazy" decoding="async" /></div>
+      <div class="media-body">
+        <p class="media-tag">Landmark Series · Sheikh Zayed Road</p>
+        <h3>The Triple Crown</h3>
+        <p class="media-desc">Between Dubai Marina and Downtown Dubai on Sheikh Zayed Road — one of the most influential advertising spots in the city, on Dubai’s busiest thoroughfare.</p>
+        <dl class="media-stats">
+          <div><dt>350,000+</dt><dd>Vehicles daily</dd></div>
+          <div><dt>Marina ↔ Downtown</dt><dd>Sheikh Zayed Road</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="media-card" id="t3" data-placement="Dubai — The T3">
+      <div class="media-photo"><img src="media/backlite/t3.jpg" alt="The T3 triple unipole digital billboard in Dubai" loading="lazy" decoding="async" /></div>
+      <div class="media-body">
+        <p class="media-tag">Landmark Series · Sheikh Zayed Road</p>
+        <h3>The T3</h3>
+        <p class="media-desc">A unique triple unipole design in one of the city’s busiest areas — built for creative storytelling, product launches and reinforcing market presence.</p>
+        <dl class="media-stats">
+          <div><dt>3</dt><dd>Unipoles, one structure</dd></div>
+          <div><dt>Digital</dt><dd>Large-format screens</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="media-card" id="dwc-private-jet" data-lat="24.8965" data-lng="55.161" data-placement="Dubai — DWC Private Jet Terminal">
+      <div class="media-photo"><img src="media/dwc-private-jet.jpg" alt="LED screen inside the DWC private jet terminal lounge" loading="lazy" decoding="async" /></div>
+      <div class="media-body">
+        <p class="media-tag">Private Aviation</p>
+        <h3>DWC Private Jet Terminal</h3>
+        <p class="media-desc">Direct access to UHNW and business aviation travellers at the point of arrival and departure.</p>
+        <dl class="media-stats">
+          <div><dt>20,289</dt><dd>Movements in 2025 (+17%)</dd></div>
+          <div><dt>6,926+</dt><dd>Q4 2025 movements (+18%)</dd></div>
+          <div><dt>~56/day</dt><dd>Average daily movements</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="media-card" id="mall-of-the-emirates" data-lat="25.1181" data-lng="55.2003" data-placement="Dubai — Mall of the Emirates">
+      <div class="media-photo"><img src="media/mall-of-the-emirates.jpg" alt="Curved indoor LED screen above the atrium at Mall of the Emirates, Dubai" loading="lazy" decoding="async" /></div>
+      <div class="media-body">
+        <p class="media-tag">Retail · Entertainment</p>
+        <h3>Mall of the Emirates</h3>
+        <p class="media-desc">A Sheikh Zayed Road landmark, home to Ski Dubai and the largest Vox Cinemas in the Middle East.</p>
+        <dl class="media-stats">
+          <div><dt>40M+</dt><dd>Visitors in 2024</dd></div>
+          <div><dt>545</dt><dd>Shops</dd></div>
+          <div><dt>96</dt><dd>Restaurants &amp; cafés</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="media-card" id="difc" data-lat="25.2112" data-lng="55.2795" data-placement="Dubai — DIFC">
+      <div class="media-photo"><img src="media/difc.jpg" alt="Digital billboard facing the DIFC financial district, Dubai" loading="lazy" decoding="async" /></div>
+      <div class="media-body">
+        <p class="media-tag">Financial District</p>
+        <h3>DIFC</h3>
+        <p class="media-desc">The emirate’s financial core — banking, wealth management and legal headquarters in one square mile.</p>
+        <dl class="media-stats">
+          <div><dt>50,200</dt><dd>Professionals (+9% YoY)</dd></div>
+          <div><dt>8,844</dt><dd>Active companies (+28% YoY)</dd></div>
+          <div><dt>13.2M</dt><dd>Gate Avenue visitors (2024)</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="media-card" id="sheikh-zayed-road" data-placement="Dubai — Sheikh Zayed Road">
+      <div class="media-photo"><img src="media/sheikh-zayed-road.jpg" alt="Large-format roadside billboard on Sheikh Zayed Road at sunset" loading="lazy" decoding="async" /></div>
+      <div class="media-body">
+        <p class="media-tag">Roadside · Arterial</p>
+        <h3>Sheikh Zayed Road</h3>
+        <p class="media-desc">Dubai’s principal artery, carrying commuters between every major business and residential district.</p>
+        <dl class="media-stats">
+          <div><dt>14,000/hr</dt><dd>Widened Umm Al Sheif capacity</dd></div>
+          <div><dt>3,200/hr</dt><dd>Financial Centre service road</dd></div>
+          <div><dt>+17%</dt><dd>Capacity boost near Burj Khalifa</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="media-card" id="outdoor-collection" data-placement="Dubai — Outdoor Collection (Sheikh Zayed Road)">
+      <div class="media-photo"><img src="media/backlite/outdoor-collection.jpg" alt="Large-format digital billboard on Sheikh Zayed Road at sunrise" loading="lazy" decoding="async" /></div>
+      <div class="media-body">
+        <p class="media-tag">Large-format · Digital &amp; static</p>
+        <h3>The Outdoor Collection</h3>
+        <p class="media-desc">A collection of large-format premium digital and static billboards along Sheikh Zayed Road, integrated into the flow of one of the UAE’s busiest routes.</p>
+        <dl class="media-stats">
+          <div><dt>Digital + static</dt><dd>Large-format sites</dd></div>
+          <div><dt>Sheikh Zayed Rd</dt><dd>One of the UAE’s busiest routes</dd></div>
+        </dl>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="media-city" id="abu-dhabi" data-country="uae">
+  <div class="media-city-head">
+    <h2>Abu Dhabi</h2>
+  </div>
+  <div class="abu-map" id="abu-illustrated">
+  <p class="corr-kicker">Abu Dhabi · key destinations</p>
+  <div class="abu-map-frame"><div class="abu-map-inner">
+    <img src="media/backlite/maps/abu-dhabi.webp" alt="Illustrated map of Abu Dhabi showing The Galleria, Al Qana, The Triple Crown, The Island Gateway and Al Bateen" loading="lazy" decoding="async" />
+    <a class="abu-hot" href="#the-galleria" style="left:42%;top:25%" aria-label="The Galleria"><span>The Galleria</span></a>
+    <a class="abu-hot" href="#al-qana-digital" style="left:55.9%;top:64.8%" aria-label="Al Qana"><span>Al Qana</span></a>
+    <a class="abu-hot" href="#triple-crown-abu-dhabi" style="left:59.5%;top:67.8%" aria-label="The Triple Crown"><span>The Triple Crown</span></a>
+    <a class="abu-hot" href="#al-bateen" style="left:48.6%;top:56.5%" aria-label="Al Bateen"><span>Al Bateen</span></a>
+  </div></div>
+  <p class="corr-note">Click a pin to jump to the placement.</p>
+</div>
+
+  <div class="media-grid">
+
+    <article class="media-card" id="the-galleria" data-lat="24.5016" data-lng="54.3896" data-placement="Abu Dhabi — The Galleria (Al Maryah Island)">
+      <div class="media-photo"><img src="media/galleria-mall.jpg" alt="Large corner LED screen on the facade of The Galleria, Al Maryah Island, Abu Dhabi" loading="lazy" decoding="async" /></div>
+      <div class="media-body">
+        <p class="media-tag">Retail Collective · Al Maryah Island</p>
+        <h3>The Galleria</h3>
+        <p class="media-desc">Abu Dhabi’s premier lifestyle destination in the heart of ADGM — indoor and outdoor digital screens, including a corner LED on the facade.</p>
+        <dl class="media-stats">
+          <div><dt>34M</dt><dd>Annual visitors</dd></div>
+          <div><dt>45%</dt><dd>Of Abu Dhabi’s population within a 20-minute drive</dd></div>
+          <div><dt>400</dt><dd>Stores, incl. 100 dining outlets</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="media-card" id="al-bateen" data-lat="24.4283" data-lng="54.4581" data-placement="Abu Dhabi — Al Bateen">
+      <div class="media-photo"><img src="media/al-bateen.jpg" alt="Al Bateen private jet terminal lobby with large LED screens" loading="lazy" decoding="async" /></div>
+      <div class="media-body">
+        <p class="media-tag">Private Aviation</p>
+        <h3>Al Bateen</h3>
+        <p class="media-desc">The capital’s most established waterfront address, reaching Abu Dhabi’s resident UHNW community.</p>
+        <dl class="media-stats">
+          <div><dt>375,726</dt><dd>Travellers in 2024 (+30.8%)</dd></div>
+          <div><dt>30</dt><dd>Private jet stands</dd></div>
+          <div><dt>24/7</dt><dd>Operations, no slot restrictions</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="media-card" id="triple-crown-abu-dhabi" data-lat="24.414" data-lng="54.5965" data-placement="Abu Dhabi — The Triple Crown (Al Qana)">
+      <div class="media-photo"><img src="media/backlite/triple-crown-abu-dhabi.jpg" alt="The Triple Crown three-screen billboard at Al Qana, Abu Dhabi, beside a highway" loading="lazy" decoding="async" /></div>
+      <div class="media-body">
+        <p class="media-tag">Landmark Series · Al Qana</p>
+        <h3>The Triple Crown</h3>
+        <p class="media-desc">A three-screen large-format billboard designed as a single architectural structure within Al Qana, one of Abu Dhabi’s most established lifestyle destinations.</p>
+        <dl class="media-stats">
+          <div><dt>3</dt><dd>Large-format screens</dd></div>
+          <div><dt>Al Qana</dt><dd>Abu Dhabi waterfront destination</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="media-card" id="al-qana-digital" data-lat="24.411" data-lng="54.5985" data-placement="Abu Dhabi — Al Qana Digital Destinations">
+      <div class="media-photo media-photo-soon" role="img" aria-label="Al Qana Digital Destinations"><span class="soon-mark">Al Qana</span><span class="soon-sub">Waterfront · Abu Dhabi</span></div>
+      <div class="media-body">
+        <p class="media-tag">Digital Network · Al Qana</p>
+        <h3>Al Qana Digital Destinations</h3>
+        <p class="media-desc">Premium digital formats along Al Qana’s walkways and public areas — steady visibility as visitors move between dining, leisure and entertainment.</p>
+        <dl class="media-stats">
+          <div><dt>8</dt><dd>Double-sided totems</dd></div>
+          <div><dt>10+</dt><dd>Experiential locations</dd></div>
+          <div><dt>Largest</dt><dd>Digital screen in Abu Dhabi</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="media-card" id="al-qana-curve" data-lat="24.4125" data-lng="54.594" data-placement="Abu Dhabi — Al Qana Curve">
+      <div class="media-photo"><img src="media/backlite/al-qana-curve.jpg" alt="Large digital screen wrapped around the Al Qana Curve building in Abu Dhabi" loading="lazy" decoding="async" /></div>
+      <div class="media-body">
+        <p class="media-tag">Digital · Al Qana</p>
+        <h3>Al Qana Curve</h3>
+        <p class="media-desc">A large-format digital screen wrapped around the Al Qana Curve, on a waterfront known for social dining and entertainment.</p>
+        <dl class="media-stats">
+          <div><dt>2.4 km</dt><dd>Waterfront walkways at Al Qana</dd></div>
+          <div><dt>7</dt><dd>Anchor destinations</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article class="media-card" id="the-frame" data-placement="Abu Dhabi — The Frame">
+      <div class="media-photo"><img src="media/backlite/the-frame.jpg" alt="Digital screen on a retail facade facing a busy Abu Dhabi street" loading="lazy" decoding="async" /></div>
+      <div class="media-body">
+        <p class="media-tag">Digital · Abu Dhabi</p>
+        <h3>The Frame</h3>
+        <p class="media-desc">A premium digital screen in our Abu Dhabi portfolio, set above a busy retail street. Exact location and specifications on request.</p>
+        <dl class="media-stats">
+          <div><dt>On request</dt><dd>Location &amp; specifications</dd></div>
+        </dl>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="media-city" id="saudi-arabia" data-country="ksa" hidden>
+  <div class="media-city-head">
+    <h2>Saudi Arabia</h2>
+  </div>
+  <div class="media-grid">
+    <div class="media-tile media-tile-wide">
+      <p class="media-tag">Saudi Arabia</p>
+      <h3>On request</h3>
+      <p>Our Saudi network is available on request. Tell us the city, format and dates and we will send you the full list of placements.</p>
+      <button class="svc-band-link open-modal" type="button">Ask for the list <span>→</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- Enquiry -->
+<section class="enquire-section" id="enquire">
+  <div class="enquire-inner">
+    <div class="enquire-intro">
+      <p class="section-label">Let’s Talk</p>
+      <h2 class="enquire-title">Put your brand in front of <em>the right eyes.</em></h2>
+      <p class="enquire-lead">Tell us who you want to reach and roughly what you want to spend. We’ll come back within 24 hours with the placements, formats and availability that fit.</p>
+      <ul class="enquire-points">
+        <li>Placements in the UAE and Saudi Arabia</li>
+        <li>Plan, negotiate, install and report — one team</li>
+        <li>Custom proposal within 24 hours</li>
+      </ul>
+    </div>
+
+    <form class="enquire-form" id="enquireForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="eName">Full Name</label>
+          <input id="eName" type="text" name="name" placeholder="Your name" autocomplete="name" required />
+        </div>
+        <div class="form-group">
+          <label for="eCompany">Company</label>
+          <input id="eCompany" type="text" name="company" placeholder="Company" autocomplete="organization" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="eEmail">Email</label>
+          <input id="eEmail" type="email" name="email" placeholder="your@email.com" autocomplete="email" required />
+        </div>
+        <div class="form-group">
+          <label for="ePhone">Phone Number</label>
+          <input id="ePhone" type="tel" name="phone" placeholder="+971 XX XXX XXXX" autocomplete="tel" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="eBudget">Budget Range</label>
+          <select id="eBudget" name="budget" required>
+            <option value="" disabled selected>Select a range</option>
+            <option>Under 50,000 AED</option>
+            <option>50,000 – 150,000 AED</option>
+            <option>150,000 – 500,000 AED</option>
+            <option>500,000 AED +</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="eInterest">Interest</label>
+          <select id="eInterest" name="interest" required>
+            <option value="" disabled selected>Select an option</option>
+            <option>Media Booking</option>
+            <option>General Inquiry</option>
+            <option>Services Inquiry</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="ePlacement">Placement</label>
+        <select id="ePlacement" name="placement">
+          <option>Not sure — recommend me</option>
+          <option>Dubai — The Dubai Jawhara</option>
+          <option>Dubai — The Dubai Gateway</option>
+          <option>Dubai — The Oryx</option>
+          <option>Dubai — The Triple Crown</option>
+          <option>Dubai — The T3</option>
+          <option>Dubai — Outdoor Collection (Sheikh Zayed Road)</option>
+          <option>Dubai — DIFC</option>
+          <option>Dubai — Sheikh Zayed Road</option>
+          <option>Dubai — Dubai Mall Bridge Screen</option>
+          <option>Dubai — Boulevard Point 3D Screen</option>
+          <option>Dubai — DWC Private Jet Terminal</option>
+          <option>Dubai — Mall of the Emirates</option>
+          <option>Abu Dhabi — The Triple Crown (Al Qana)</option>
+          <option>Abu Dhabi — Al Qana Curve</option>
+          <option>Abu Dhabi — The Frame</option>
+          <option>Abu Dhabi — Al Qana Digital Destinations</option>
+          <option>Abu Dhabi — The Galleria (Al Maryah Island)</option>
+          <option>Abu Dhabi — Al Bateen</option>
+          <option>Saudi Arabia — on request</option>
+          <option>Several placements</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="eMessage">Message</label>
+        <textarea id="eMessage" name="message" rows="4" placeholder="Your audience, campaign dates, anything we should know…"></textarea>
+      </div>
+      <button type="submit" class="enquire-submit">Send Enquiry →</button>
+      <p class="enquire-error" id="enquireError" role="alert" hidden>Something went wrong — please try again or WhatsApp us.</p>
+    </form>
+    <div class="enquire-success" id="enquireSuccess" hidden>
+      <div class="success-icon">✓</div>
+      <h3>Enquiry sent</h3>
+      <p>Thank you — we’ll get back to you within 24 hours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <span class="logo-ebv">EBV</span>
+        <div class="logo-wordmark">
+          <span class="logo-name" style="color:#fff">Agency</span>
+          <span class="logo-sub" style="color:#888">Events &amp; Management</span>
+        </div>
+      </div>
+      <p class="footer-tagline">Born in Paris · Based in Dubai</p>
+      <div class="footer-contact">
+        <a href="tel:+971585417051">+971 58 541 7051</a>
+        <span>·</span>
+        <a href="mailto:Sales@ebvagency.com">Sales@ebvagency.com</a>
+      </div>
+    </div>
+    <nav class="footer-nav">
+      <a href="index.html#services" class="footer-nav-link">Services</a>
+      <a href="media.html" class="footer-nav-link">Media</a>
+      <a href="index.html#work" class="footer-nav-link">Work</a>
+      <a href="index.html#about" class="footer-nav-link">About</a>
+      <a href="#" class="footer-nav-link open-modal">Start a Project</a>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 EBV Agency. Dubai &amp; Paris.</p>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/971585417051" target="_blank" rel="noopener" class="whatsapp-float" aria-label="WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- Contact Modal -->
+<div class="modal-overlay" id="contactModal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">✕</button>
+    <p class="modal-label">LET'S WORK TOGETHER</p>
+    <h2 class="modal-title">Start a Project</h2>
+    <form class="contact-form" id="contactForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="name" placeholder="Your name" required />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="your@email.com" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" name="phone" placeholder="+971 XX XXX XXXX" />
+        </div>
+        <div class="form-group">
+          <label>Service</label>
+          <select name="service">
+            <option value="" disabled>Select a service</option>
+            <option selected>Digital &amp; Media</option>
+            <option>Brand &amp; Strategy</option>
+            <option>Event &amp; P.R</option>
+            <option>In-Store Activation</option>
+            <option>Partnership</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Tell us about your project</label>
+        <textarea name="message" rows="4" placeholder="Which placements, which audience, which dates…" required></textarea>
+      </div>
+      <button type="submit" class="modal-submit">Send Message →</button>
+    </form>
+    <div class="form-success" id="formSuccess" style="display:none">
+      <div class="success-icon">✓</div>
+      <h3>Message Sent!</h3>
+      <p>We'll get back to you within 24 hours.</p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="script.js?v=7"></script>
+<script src="modal.js"></script>
+<script src="enquire.js"></script>
+<script>
+/* Country / city selector: show only the chosen placements so the enquiry form is never far away */
+(function () {
+  var sel = document.getElementById('mediaCountry'); if (!sel) return;
+  var secs = [].slice.call(document.querySelectorAll('.media-city[data-country]'));
+  function centerAbu() { var f = document.querySelector('.abu-map-frame'); if (f && f.scrollWidth > f.clientWidth) f.scrollLeft = (f.scrollWidth - f.clientWidth) * 0.54; }
+  function shown(s, v) { return v === 'uae' || v === 'ksa' ? s.dataset.country === v : s.id === v; }
+  function apply(v, deepLink) {
+    secs.forEach(function (s) { s.hidden = !shown(s, v); });
+    sel.value = v;
+    window.dispatchEvent(new Event('resize'));           // maps re-measure
+    centerAbu();
+    if (window._lenis && window._lenis.resize) window._lenis.resize();
+    var p = document.getElementById('ePlacement');       // keep the form's placement list in step
+    if (p && !deepLink) { var want = v === 'ksa' ? 'Saudi Arabia — on request' : 'Not sure — recommend me'; [].forEach.call(p.options, function (o) { if (o.text === want) p.value = o.value; }); }
+  }
+  sel.addEventListener('change', function () { apply(sel.value); });
+  centerAbu(); window.addEventListener('load', centerAbu);
+  // deep link to a hidden section (e.g. #saudi-arabia, #dubai) opens it
+  var t = location.hash && document.querySelector(location.hash);
+  var host = t && t.closest && t.closest('.media-city[data-country]');
+  if (host && host.hidden) apply(host.dataset.country === 'ksa' ? 'ksa' : 'uae', true);
+})();
+</script>
+<script src="vendor/maplibre/maplibre-gl.js"></script>
+<script src="map.js?v=7"></script>
+</body>
+</html>
