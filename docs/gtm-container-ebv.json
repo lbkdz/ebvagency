@@ -111,7 +111,6 @@
         "firingTriggerId": [
           "2147479573"
         ],
-        "paused": true,
         "tagFiringOption": "ONCE_PER_EVENT"
       },
       {
@@ -120,7 +119,6 @@
         "tagId": "204",
         "name": "GA4 - generate_lead",
         "type": "gaawe",
-        "paused": true,
         "tagFiringOption": "ONCE_PER_EVENT",
         "parameter": [
           {
@@ -270,7 +268,6 @@
         "tagId": "205",
         "name": "GA4 - contact",
         "type": "gaawe",
-        "paused": true,
         "tagFiringOption": "ONCE_PER_EVENT",
         "parameter": [
           {
@@ -330,7 +327,6 @@
         "tagId": "206",
         "name": "GA4 - form open/start",
         "type": "gaawe",
-        "paused": true,
         "tagFiringOption": "ONCE_PER_EVENT",
         "parameter": [
           {
@@ -820,7 +816,7 @@
           {
             "type": "TEMPLATE",
             "key": "value",
-            "value": "G-XXXXXXXXXX"
+            "value": "G-8ERW7N955G"
           }
         ]
       }

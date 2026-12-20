@@ -41,8 +41,8 @@ What it contains
 - Meta Pixel 1233861615882341 (automatic events off): Base on all pages and on consent_update;
   Events: Lead (generate_lead, eventID for deduplication with the Conversions API), Contact
   (WhatsApp, phone, email clicks), FormOpen. Both tags require ad_storage consent.
-- GA4: Google tag + 3 event tags, imported PAUSED with G-XXXXXXXXXX. Once the GA4 property exists,
-  set the variable "CONST - GA4 Measurement ID" and unpause the 4 GA4 tags.
+- GA4 (G-8ERW7N955G, web stream https://ebv.agency): Google tag + events generate_lead, contact_*,
+  form_open/form_start. Consent Mode decides cookies. In GA4, mark generate_lead as a key event.
 - Not yet included: Google Ads and LinkedIn (no accounts yet).
 
 Conversions API: the Pixel ID is in the code. The function does nothing until the secret token is set.
