@@ -31,3 +31,19 @@ Tested locally in headless Chrome: banner accept/refuse/reopen, consent kept acr
 UTM + fbclid captured and sent with both forms, generate_lead + user_data, CAPI payload only with
 consent, redirect to /thank-you/ from both forms, no JS errors. Not tested with real GTM,
 Web3Forms delivery or ad accounts.
+
+## GTM container import (docs/gtm-container-ebv.json)
+
+GTM > Admin > Import container > choose docs/gtm-container-ebv.json > workspace "Default" >
+option **Merge** > "Rename conflicting tags, triggers and variables" > Confirm. Then Preview, test, Submit.
+
+What it contains
+- Meta Pixel 1233861615882341 (automatic events off): Base on all pages and on consent_update;
+  Events: Lead (generate_lead, eventID for deduplication with the Conversions API), Contact
+  (WhatsApp, phone, email clicks), FormOpen. Both tags require ad_storage consent.
+- GA4: Google tag + 3 event tags, imported PAUSED with G-XXXXXXXXXX. Once the GA4 property exists,
+  set the variable "CONST - GA4 Measurement ID" and unpause the 4 GA4 tags.
+- Not yet included: Google Ads and LinkedIn (no accounts yet).
+
+Netlify environment variables for the Conversions API: META_PIXEL_ID = 1233861615882341,
+META_CAPI_TOKEN = (Events Manager > Pixel > Settings > Conversions API > Generate access token).
