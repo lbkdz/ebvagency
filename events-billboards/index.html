@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="nojs">
 <head>
 <meta charset="utf-8">
 <!-- EBV tracking: consent defaults + Google Tag Manager (keep first) -->
 <script src="/tracking-head.js"></script>
+<script>document.documentElement.className="js"</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EBV landing page UAE</title>
 <meta name="claude:search" content="Draft paid-traffic landing page for an events and billboard agency in Dubai and Paris, aimed at brand decision makers in the UAE and GCC. Visitors read the offer, see client names and case study slots, and fill in a qualifying form that leads to a thank-you page. Dark velvet red and gold look with draft notes to review.">
@@ -306,10 +307,89 @@ footer a{color:#fff;text-decoration:none}
   .mcta.on{transform:none}
 }
 @media(max-width:700px) and (prefers-reduced-motion:reduce){.mcta{transition:none}}
+
+/* ===== Premium layer: whole images, motion ===== */
+/* images are never cropped: shown whole over a blurred copy of themselves */
+.fill{position:relative;overflow:hidden;background:#0d0a09;isolation:isolate}
+.fill::before{content:"";position:absolute;inset:-40px;background:var(--bg) center/cover;filter:blur(28px) brightness(.55) saturate(1.1);z-index:-1}
+.fill>img{display:block;width:100%;height:100%;object-fit:contain}
+/* scroll progress */
+.prog{position:fixed;inset:0 0 auto 0;height:2px;z-index:70;pointer-events:none}
+.prog i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--red),var(--gold));transform-origin:0 50%;transform:scaleX(0)}
+/* hero */
+.hero .pic{background:none;min-height:0;display:flex;align-items:center}
+.hero .pic img{max-height:100svh}
+.hero h1 .ld{display:inline}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes kb{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
+.js .ld{animation:up 1s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}
+.js .hero h1 .ld{display:inline-block}
+.js .hero .pic img{animation:kb 1.8s cubic-bezier(.2,.7,.2,1) both}
+/* gold button sheen */
+.sheen{position:relative;overflow:hidden}
+.sheen::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:sheen 4.5s 2s ease-in-out infinite}
+@keyframes sheen{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+/* clients marquee */
+.marq{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mtrack{display:flex;width:max-content;animation:mq 30s linear infinite}
+.marq ul{display:flex!important;flex-wrap:nowrap!important;gap:0!important;justify-content:flex-start!important}
+.marq li{padding:0 clamp(24px,3.4vw,48px);white-space:nowrap!important;font-size:clamp(17px,1.8vw,22px)!important;letter-spacing:.02em}
+.marq li::after{content:"♦";color:var(--gold);font-size:10px;margin-left:clamp(24px,3.4vw,48px);vertical-align:middle;position:relative;left:clamp(24px,3.4vw,48px)}
+.marq:hover .mtrack{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* billboards */
+.bbband{display:none}
+.bigstats strong{font-variant-numeric:tabular-nums}
+.pc{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.pc:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.pc .ph{aspect-ratio:16/10}
+.pc .ph img{aspect-ratio:auto}
+/* events image */
+.fimg{margin:0;background:none}
+.fimg img{object-fit:contain}
+/* scroll reveals */
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+.js .rv.in{opacity:1;transform:none}
+.js .fimg.rv{transform:none;clip-path:inset(14% 0 14% 0);transition:clip-path 1.3s cubic-bezier(.2,.7,.2,1),opacity 1s}
+.js .fimg.rv.in{clip-path:inset(0)}
+.js .fimg.rv img{transform:scale(1.12);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.js .fimg.rv.in img{transform:none}
+.js .bbband.rv{transform:none}
+.js .bbband.rv img{transform:scale(1.1);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.js .bbband.rv.in img{transform:none}
+.huge .gl{background:linear-gradient(90deg,var(--gold),var(--gold)) 0 100%/0 3px no-repeat;transition:background-size 1.2s .3s cubic-bezier(.2,.7,.2,1)}
+.huge.in .gl,.nojs .huge .gl{background-size:100% 3px}
+
+@media(max-width:700px){
+  /* hero: whole square photo on top, copy below, CTAs on the first screen */
+  .hero{min-height:0;display:flex;flex-direction:column}
+  .hero .pic{position:relative;inset:auto;order:-1;margin-top:60px;aspect-ratio:1;z-index:0}
+  .hero .pic::after{content:"";position:absolute;inset:auto 0 0 0;height:22%;background:linear-gradient(transparent,#0d0a09)}
+  .hero .pic img{max-height:none}
+  .hero .copy{min-height:0;justify-content:flex-start;gap:14px;padding:4px 20px 44px;background:#0d0a09}
+  .hero h1{font-size:36px}
+  .hero .where{order:0}.hero h1{order:1}.hero .ctas{order:2;margin-top:4px}.hero p.sub{order:3;margin-top:8px}.hero .proof{order:4}
+  .hero .ctas{gap:10px}
+  /* billboards: whole photo band, no cropped background */
+  .bbtop{background:#0d0a09;padding:0 0 40px}
+  .bbband{display:block;aspect-ratio:1200/609;margin-bottom:28px}
+  .bbband::after{content:"";position:absolute;inset:auto 0 0 0;height:35%;background:linear-gradient(transparent,#0d0a09)}
+  /* events: whole portrait image */
+  .fimg{aspect-ratio:832/1248!important;height:auto}
+  .marq li{font-size:16px!important}
+  .logos{padding:22px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  .js .ld,.js .hero .pic img,.sheen::after,.mtrack{animation:none}
+  .js .rv,.js .fimg.rv,.js .rv img{opacity:1;transform:none;clip-path:none;transition:none}
+  .huge .gl{background-size:100% 3px;transition:none}
+  .pc{transition:none}
+}
 </style>
 </head>
 <body>
 
+<div class="prog" aria-hidden="true"><i id="prog"></i></div>
 <header id="top">
   <div class="wrap">
     <a href="#top" aria-label="EBV Agency"><img src="assets/logo-white.png" alt="EBV Events &amp; Management Agency"></a>
@@ -322,34 +402,44 @@ footer a{color:#fff;text-decoration:none}
 
 <section class="hero">
   <div class="copy">
-    <p class="where">Events &amp; billboards · Dubai &amp; Paris</p>
-    <h1>Events people remember. <span class="serif">Billboards all of Dubai sees.</span></h1>
-    <p class="sub">We create launches, VIP evenings and brand events for luxury, beauty, hospitality and corporate brands in the UAE, then put your brand on Dubai's billboards and screens. One team plans both, so your launch is seen in the room and on the road.</p>
-    <div class="ctas">
-      <a class="btn gold" href="#brief" data-track="cta_click">Request a proposal</a>
+    <p class="ld where" style="--d:.1s">Events &amp; billboards · Dubai &amp; Paris</p>
+    <h1><span class="ld" style="--d:.2s">Events people remember.</span> <span class="ld serif" style="--d:.4s">Billboards all of Dubai sees.</span></h1>
+    <p class="ld sub" style="--d:.6s">We create launches, VIP evenings and brand events for luxury, beauty, hospitality and corporate brands in the UAE, then put your brand on Dubai's billboards and screens. One team plans both, so your launch is seen in the room and on the road.</p>
+    <div class="ld ctas" style="--d:.5s">
+      <a class="btn gold sheen" href="#brief" data-track="cta_click">Request a proposal</a>
       <a class="btn ghost" href="https://wa.me/971585417051?text=Hello%20EBV%2C%20I%27d%20like%20to%20discuss%20an%20event" data-track="contact_whatsapp">Chat on WhatsApp</a>
     </div>
-    <ul class="proof">
+    <ul class="ld proof" style="--d:.7s">
       <li>Reply within 24 hours</li>
       <li>Events and billboards under one roof</li>
       <li>Results reported within a week</li>
     </ul>
     <span class="note">To validate: headline focused on events + billboards. A/B variant: “Your launch, on every road in Dubai.”</span>
   </div>
-  <div class="pic" role="img" aria-label="EBV playing cards over a cocktail glass on red velvet"></div>
+  <div class="pic fill" style="--bg:url(assets/hero.jpg)"><img src="assets/hero.jpg" alt="EBV playing cards over a cocktail glass on red velvet" width="1024" height="1024" fetchpriority="high"></div>
 </section>
 
 <div class="logos">
   <div class="wrap">
     <small>Trusted by</small>
-    <ul>
+    <div class="marq"><div class="mtrack">
+      <ul>
       <li>MIU MIU</li>
       <li>PRADA</li>
       <li>Oliver Peoples</li>
       <li>Coca-Cola</li>
       <li>DELL</li>
       <li>Pod Salt</li>
-    </ul>
+      </ul>
+      <ul aria-hidden="true">
+      <li>MIU MIU</li>
+      <li>PRADA</li>
+      <li>Oliver Peoples</li>
+      <li>Coca-Cola</li>
+      <li>DELL</li>
+      <li>Pod Salt</li>
+      </ul>
+    </div></div>
     <span class="note">Brand names in text. Swap for official white logos once EBV has the files and the right to show them.</span>
   </div>
 </div>
@@ -380,18 +470,19 @@ footer a{color:#fff;text-decoration:none}
 
 <section class="bb" id="billboards">
   <div class="bbtop">
+    <div class="bbband fill" style="--bg:url(assets/bb/boulevard-point.jpg)"><img src="assets/bb/boulevard-point.jpg" alt="Boulevard Point 3D screen, Downtown Dubai" width="1200" height="609" loading="lazy"></div>
     <div class="wrap">
       <p class="kicker" style="color:var(--gold)">OOH &amp; billboards · UAE &amp; Saudi Arabia</p>
-      <h2 class="huge">Own the screens<br>the UAE can't ignore.</h2>
+      <h2 class="huge">Own the screens<br>the UAE <span class="gl">can't ignore.</span></h2>
       <p class="bblead">Landmark billboards on Sheikh Zayed Road, 3D screens in Downtown, the biggest malls and private jet terminals. We plan, negotiate, install and report, with a custom proposal in 24 hours.</p>
       <div class="bigstats">
-        <div><strong>350,000+</strong><span>vehicles a day past our Sheikh Zayed Road landmarks</span></div>
-        <div><strong>111M+</strong><span>Dubai Mall visitors in 2024</span></div>
-        <div><strong>40M+</strong><span>Mall of the Emirates visitors</span></div>
-        <div><strong>20,289</strong><span>private jet movements at DWC in 2025</span></div>
+        <div><strong data-n="350000" data-s="+">350,000+</strong><span>vehicles a day past our Sheikh Zayed Road landmarks</span></div>
+        <div><strong data-n="111" data-s="M+">111M+</strong><span>Dubai Mall visitors in 2024</span></div>
+        <div><strong data-n="40" data-s="M+">40M+</strong><span>Mall of the Emirates visitors</span></div>
+        <div><strong data-n="20289" data-s="">20,289</strong><span>private jet movements at DWC in 2025</span></div>
       </div>
       <div class="ctas">
-        <a class="btn gold" href="#brief" data-need="Billboards / OOH" data-track="cta_click">Get placements &amp; availability in 24h</a>
+        <a class="btn gold sheen" href="#brief" data-need="Billboards / OOH" data-track="cta_click">Get placements &amp; availability in 24h</a>
         <a class="btn ghost" href="https://ebv.agency/media" data-track="media_page_click">See all placements</a>
       </div>
     </div>
@@ -403,25 +494,25 @@ footer a{color:#fff;text-decoration:none}
     </div>
   </div>
   <div class="car" id="car" tabindex="0" aria-label="Billboard placements">
-        <article class="pc"><img src="assets/bb/boulevard-point.jpg" alt="Boulevard Point 3D Screen" loading="lazy"><div class="pcb"><p class="pt">3D billboard · Downtown Dubai</p><h3>Boulevard Point 3D Screen</h3><strong>14.6 × 8.2 m</strong><p>Curved LED built for anamorphic 3D creative, 24/7.</p></div></article>
-        <article class="pc"><img src="assets/bb/triple-crown-dubai.jpg" alt="The Triple Crown" loading="lazy"><div class="pcb"><p class="pt">Landmark · Sheikh Zayed Road</p><h3>The Triple Crown</h3><strong>350,000+</strong><p>Vehicles a day between Dubai Marina and Downtown.</p></div></article>
-        <article class="pc"><img src="assets/bb/dubai-jawhara.jpg" alt="The Dubai Jawhara" loading="lazy"><div class="pcb"><p class="pt">Landmark · Sheikh Zayed Road</p><h3>The Dubai Jawhara</h3><strong>Golden Blvd</strong><p>Directly opposite the Museum of the Future.</p></div></article>
-        <article class="pc"><img src="assets/bb/dubai-gateway.jpg" alt="The Dubai Gateway" loading="lazy"><div class="pcb"><p class="pt">Landmark · Sheikh Zayed Road</p><h3>The Dubai Gateway</h3><strong>Last stop</strong><p>The final point of influence before The Dubai Mall.</p></div></article>
-        <article class="pc"><img src="assets/bb/the-oryx.jpg" alt="The Oryx" loading="lazy"><div class="pcb"><p class="pt">Digital · Sheikh Zayed Road</p><h3>The Oryx</h3><strong>DOOH</strong><p>A landmark digital screen in the heart of Dubai.</p></div></article>
-        <article class="pc"><img src="assets/bb/bridge-led-screen.jpg" alt="Dubai Mall Bridge Screen" loading="lazy"><div class="pcb"><p class="pt">Bridge · Downtown Dubai</p><h3>Dubai Mall Bridge Screen</h3><strong>111M+</strong><p>Dubai Mall visitors in 2024, full-motion LED.</p></div></article>
-        <article class="pc"><img src="assets/bb/mall-of-the-emirates.jpg" alt="Mall of the Emirates" loading="lazy"><div class="pcb"><p class="pt">Retail · Dubai</p><h3>Mall of the Emirates</h3><strong>40M+</strong><p>Visitors in 2024, curved atrium LED.</p></div></article>
-        <article class="pc"><img src="assets/bb/difc.jpg" alt="DIFC" loading="lazy"><div class="pcb"><p class="pt">Financial district · Dubai</p><h3>DIFC</h3><strong>50,200</strong><p>Professionals in Dubai's banking and wealth core.</p></div></article>
-        <article class="pc"><img src="assets/bb/dwc-private-jet.jpg" alt="DWC Private Jet Terminal" loading="lazy"><div class="pcb"><p class="pt">Private aviation · Dubai</p><h3>DWC Private Jet Terminal</h3><strong>20,289</strong><p>Private jet movements in 2025, up 17%.</p></div></article>
-        <article class="pc"><img src="assets/bb/galleria-mall.jpg" alt="The Galleria, Al Maryah Island" loading="lazy"><div class="pcb"><p class="pt">Retail · Abu Dhabi</p><h3>The Galleria, Al Maryah Island</h3><strong>34M</strong><p>Annual visitors in the heart of ADGM.</p></div></article>
-        <article class="pc"><img src="assets/bb/al-bateen.jpg" alt="Al Bateen Executive Airport" loading="lazy"><div class="pcb"><p class="pt">Private aviation · Abu Dhabi</p><h3>Al Bateen Executive Airport</h3><strong>375,726</strong><p>Travellers in 2024, Abu Dhabi's UHNW gateway.</p></div></article>
-        <article class="pc"><img src="assets/bb/al-qana-curve.jpg" alt="Al Qana Curve" loading="lazy"><div class="pcb"><p class="pt">Waterfront · Abu Dhabi</p><h3>Al Qana Curve</h3><strong>2.4 km</strong><p>Of waterfront walkways around a wrapped LED screen.</p></div></article>
+        <article class="pc"><div class="ph fill" style="--bg:url(assets/bb/boulevard-point.jpg)"><img src="assets/bb/boulevard-point.jpg" alt="Boulevard Point 3D Screen" loading="lazy"></div><div class="pcb"><p class="pt">3D billboard · Downtown Dubai</p><h3>Boulevard Point 3D Screen</h3><strong>14.6 × 8.2 m</strong><p>Curved LED built for anamorphic 3D creative, 24/7.</p></div></article>
+        <article class="pc"><div class="ph fill" style="--bg:url(assets/bb/triple-crown-dubai.jpg)"><img src="assets/bb/triple-crown-dubai.jpg" alt="The Triple Crown" loading="lazy"></div><div class="pcb"><p class="pt">Landmark · Sheikh Zayed Road</p><h3>The Triple Crown</h3><strong>350,000+</strong><p>Vehicles a day between Dubai Marina and Downtown.</p></div></article>
+        <article class="pc"><div class="ph fill" style="--bg:url(assets/bb/dubai-jawhara.jpg)"><img src="assets/bb/dubai-jawhara.jpg" alt="The Dubai Jawhara" loading="lazy"></div><div class="pcb"><p class="pt">Landmark · Sheikh Zayed Road</p><h3>The Dubai Jawhara</h3><strong>Golden Blvd</strong><p>Directly opposite the Museum of the Future.</p></div></article>
+        <article class="pc"><div class="ph fill" style="--bg:url(assets/bb/dubai-gateway.jpg)"><img src="assets/bb/dubai-gateway.jpg" alt="The Dubai Gateway" loading="lazy"></div><div class="pcb"><p class="pt">Landmark · Sheikh Zayed Road</p><h3>The Dubai Gateway</h3><strong>Last stop</strong><p>The final point of influence before The Dubai Mall.</p></div></article>
+        <article class="pc"><div class="ph fill" style="--bg:url(assets/bb/the-oryx.jpg)"><img src="assets/bb/the-oryx.jpg" alt="The Oryx" loading="lazy"></div><div class="pcb"><p class="pt">Digital · Sheikh Zayed Road</p><h3>The Oryx</h3><strong>DOOH</strong><p>A landmark digital screen in the heart of Dubai.</p></div></article>
+        <article class="pc"><div class="ph fill" style="--bg:url(assets/bb/bridge-led-screen.jpg)"><img src="assets/bb/bridge-led-screen.jpg" alt="Dubai Mall Bridge Screen" loading="lazy"></div><div class="pcb"><p class="pt">Bridge · Downtown Dubai</p><h3>Dubai Mall Bridge Screen</h3><strong>111M+</strong><p>Dubai Mall visitors in 2024, full-motion LED.</p></div></article>
+        <article class="pc"><div class="ph fill" style="--bg:url(assets/bb/mall-of-the-emirates.jpg)"><img src="assets/bb/mall-of-the-emirates.jpg" alt="Mall of the Emirates" loading="lazy"></div><div class="pcb"><p class="pt">Retail · Dubai</p><h3>Mall of the Emirates</h3><strong>40M+</strong><p>Visitors in 2024, curved atrium LED.</p></div></article>
+        <article class="pc"><div class="ph fill" style="--bg:url(assets/bb/difc.jpg)"><img src="assets/bb/difc.jpg" alt="DIFC" loading="lazy"></div><div class="pcb"><p class="pt">Financial district · Dubai</p><h3>DIFC</h3><strong>50,200</strong><p>Professionals in Dubai's banking and wealth core.</p></div></article>
+        <article class="pc"><div class="ph fill" style="--bg:url(assets/bb/dwc-private-jet.jpg)"><img src="assets/bb/dwc-private-jet.jpg" alt="DWC Private Jet Terminal" loading="lazy"></div><div class="pcb"><p class="pt">Private aviation · Dubai</p><h3>DWC Private Jet Terminal</h3><strong>20,289</strong><p>Private jet movements in 2025, up 17%.</p></div></article>
+        <article class="pc"><div class="ph fill" style="--bg:url(assets/bb/galleria-mall.jpg)"><img src="assets/bb/galleria-mall.jpg" alt="The Galleria, Al Maryah Island" loading="lazy"></div><div class="pcb"><p class="pt">Retail · Abu Dhabi</p><h3>The Galleria, Al Maryah Island</h3><strong>34M</strong><p>Annual visitors in the heart of ADGM.</p></div></article>
+        <article class="pc"><div class="ph fill" style="--bg:url(assets/bb/al-bateen.jpg)"><img src="assets/bb/al-bateen.jpg" alt="Al Bateen Executive Airport" loading="lazy"></div><div class="pcb"><p class="pt">Private aviation · Abu Dhabi</p><h3>Al Bateen Executive Airport</h3><strong>375,726</strong><p>Travellers in 2024, Abu Dhabi's UHNW gateway.</p></div></article>
+        <article class="pc"><div class="ph fill" style="--bg:url(assets/bb/al-qana-curve.jpg)"><img src="assets/bb/al-qana-curve.jpg" alt="Al Qana Curve" loading="lazy"></div><div class="pcb"><p class="pt">Waterfront · Abu Dhabi</p><h3>Al Qana Curve</h3><strong>2.4 km</strong><p>Of waterfront walkways around a wrapped LED screen.</p></div></article>
   </div>
   <div class="wrap"><span class="note">Placements, photos and figures from ebv.agency/media. Photos show the sites with past campaigns, not EBV clients.</span></div>
 </section>
 
 <section class="formats" id="events">
   <div class="wrap fgrid">
-    <div class="fimg" role="img" aria-label="Gloved hand holding an EBV business card"></div>
+    <figure class="fimg fill" style="--bg:url(assets/card.jpg)"><img src="assets/card.jpg" alt="Gloved hand holding an EBV business card" width="832" height="1248" loading="lazy"></figure>
     <div>
       <p class="kicker" style="color:var(--gold)">Events &amp; PR</p>
       <h2>Events that put your brand in the room with the right people.</h2>
@@ -648,6 +739,39 @@ footer a{color:#fff;text-decoration:none}
     ioForm.observe(document.getElementById('brief'));
   } else { mb.classList.add('on'); }
 
+  // ===== Motion: scroll progress, reveals, counters =====
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bar = document.getElementById('prog');
+  let ticking = false;
+  const prog = () => { ticking = false; const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')'; };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(prog); } }, {passive:true}); prog();
+
+  const revealSel = 'section:not(.hero) .kicker, section:not(.hero) h2, .lead, .bblead, .why .item, .bigstats div, .bb .ctas, .carhead, .pc, .bbband, .fimg, .pillar>.ph3, .flist li, .also, .step, .fwrap>div>*, form, .faq details';
+  const toReveal = [...document.querySelectorAll(revealSel)].filter(el => !el.closest('.hero'));
+  toReveal.forEach(el => {
+    el.classList.add('rv');
+    const sib = [...el.parentElement.children].filter(c => c.matches(revealSel));
+    el.style.setProperty('--i', Math.min(sib.indexOf(el), 6));
+  });
+  const fmt = (n, end) => end >= 1000 ? Math.round(n).toLocaleString('en-US') : String(Math.round(n));
+  const count = el => {
+    const end = +el.dataset.n, suf = el.dataset.s, t0 = performance.now(), dur = 1600;
+    const tick = t => { const p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(end * e, end) + suf; if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  };
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in'); io.unobserve(e.target);
+      e.target.querySelectorAll('[data-n]').forEach(count);
+    }), {rootMargin: '0px 0px -8% 0px', threshold: .12});
+    toReveal.forEach(el => io.observe(el));
+    io.observe(document.querySelector('.huge'));
+  } else {
+    toReveal.forEach(el => el.classList.add('in')); document.querySelector('.huge').classList.add('in');
+  }
+
   // Header background on scroll
   const head = document.querySelector('header');
   const onScroll = () => head.classList.toggle('solid', scrollY > 40);
@@ -684,6 +808,18 @@ footer a{color:#fff;text-decoration:none}
   document.getElementById('prev').addEventListener('click', () => step(-1));
   document.getElementById('next').addEventListener('click', () => step(1));
   car.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+  if (!reduce && 'IntersectionObserver' in window) {
+    let auto = null, user = false;
+    const stop = () => { user = true; clearInterval(auto); };
+    ['pointerdown','touchstart','wheel','keydown','focusin'].forEach(t => car.addEventListener(t, stop, {passive:true}));
+    document.getElementById('prev').addEventListener('click', stop); document.getElementById('next').addEventListener('click', stop);
+    new IntersectionObserver(es => {
+      clearInterval(auto);
+      if (es[0].isIntersecting && !user) auto = setInterval(() => {
+        if (car.scrollLeft + car.clientWidth >= car.scrollWidth - 8) car.scrollTo({left: 0, behavior: 'smooth'}); else step(1);
+      }, 3200);
+    }, {threshold: .5}).observe(car);
+  }
 
   // CTA that preselects a need in the form
   document.querySelectorAll('[data-need]').forEach(a => a.addEventListener('click', () => {
