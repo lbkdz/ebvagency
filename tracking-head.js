@@ -1,9 +1,9 @@
 /* EBV tracking (1/2): Consent Mode v2 defaults + Google Tag Manager.
    Load in <head>, synchronously, before any other script:
    <script src="/tracking-head.js"></script>
-   Replace GTM-XXXXXXX below with the real container ID. */
+   Container: GTM-M7WZ75QG (ebv.agency). */
 (function (w, d) {
-  var GTM_ID = 'GTM-XXXXXXX';
+  var GTM_ID = 'GTM-M7WZ75QG';
 
   w.dataLayer = w.dataLayer || [];
   w.gtag = w.gtag || function () { w.dataLayer.push(arguments); };

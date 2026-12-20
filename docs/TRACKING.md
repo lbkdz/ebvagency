@@ -18,8 +18,8 @@ New files
 - netlify/functions/meta-capi.js: Meta Conversions API (hashes email/phone/name server side).
 
 To switch tracking on
-1. tracking-head.js line 6: replace GTM-XXXXXXX with the container ID. Until then GTM does not load
-   (the banner, source capture and events already work).
+1. Done: tracking-head.js uses GTM-M7WZ75QG. Tags are configured inside GTM, not in the code
+   (see the tracking plan doc).
 2. Netlify > Site configuration > Environment variables: META_PIXEL_ID, META_CAPI_TOKEN
    (+ META_TEST_EVENT_CODE while testing only). Then trigger a redeploy.
 
