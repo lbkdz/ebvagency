@@ -554,8 +554,9 @@ footer a{color:#fff;text-decoration:none}
   const onScroll = () => head.classList.toggle('solid', scrollY > 40);
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
-  // Draft notes toggle
+  // Draft notes toggle (notes and toggle are hidden on the live site)
   const tg = document.getElementById('drafttoggle');
+  if (/(^|\.)ebv\.agency$|(^|\.)ebvagency\.com$/.test(location.hostname)) { document.body.classList.add('clean'); tg.hidden = true; }
   tg.addEventListener('click', () => {
     const c = document.body.classList.toggle('clean');
     tg.textContent = c ? 'Show notes' : 'Hide notes';

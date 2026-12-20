@@ -59,6 +59,7 @@ ol li b{color:var(--gold);font-size:20px;line-height:1.4}
 <div class="pic" role="img" aria-label="EBV playing cards over a cocktail glass on red velvet"></div>
 <script>
 {
+  if (/(^|\.)ebv\.agency$|(^|\.)ebvagency\.com$/.test(location.hostname)) document.querySelectorAll('.note').forEach(n => n.remove());
   let lead = {};
   try { lead = JSON.parse(sessionStorage.getItem('ebv_lead') || '{}'); } catch(e) {}
   const t = new URLSearchParams(location.search).get('t') || lead.tier;
