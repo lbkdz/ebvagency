@@ -1,7 +1,12 @@
 // Netlify Function: Meta Conversions API for all EBV lead forms.
-// Netlify environment variables: META_PIXEL_ID, META_CAPI_TOKEN,
+// Netlify environment variables: META_CAPI_TOKEN (required to send), META_PIXEL_ID (optional),
 // META_API_VERSION (optional, e.g. v23.0), META_TEST_EVENT_CODE (only while testing).
 const crypto = require('crypto');
+
+// The Pixel ID is public. The access token is secret: it must only ever be set as a
+// Netlify environment variable (META_CAPI_TOKEN), never written in this public repository.
+const PIXEL_ID = process.env.META_PIXEL_ID || '1233861615882341';
+const TOKEN = process.env.META_CAPI_TOKEN;
 
 const sha = (v) => v
   ? crypto.createHash('sha256').update(String(v).trim().toLowerCase()).digest('hex')
@@ -13,10 +18,8 @@ exports.handler = async (event) => {
   const origin = event.headers.origin || '';
   if (!/^https:\/\/(www\.)?ebv\.agency$/.test(origin)) return { statusCode: 403, body: '' };
 
-  if (!process.env.META_PIXEL_ID || !process.env.META_CAPI_TOKEN) {
-    console.error('Meta CAPI: META_PIXEL_ID or META_CAPI_TOKEN is not set');
-    return { statusCode: 500, body: '' };
-  }
+  // No token configured yet: do nothing (the browser Pixel still tracks through GTM).
+  if (!TOKEN) return { statusCode: 204, body: '' };
 
   let b;
   try { b = JSON.parse(event.body || '{}'); } catch (e) { return { statusCode: 400, body: '' }; }
@@ -52,8 +55,8 @@ exports.handler = async (event) => {
   if (process.env.META_TEST_EVENT_CODE) payload.test_event_code = process.env.META_TEST_EVENT_CODE;
 
   const version = process.env.META_API_VERSION || 'v23.0';
-  const url = `https://graph.facebook.com/${version}/${process.env.META_PIXEL_ID}/events` +
-              `?access_token=${encodeURIComponent(process.env.META_CAPI_TOKEN)}`;
+  const url = `https://graph.facebook.com/${version}/${PIXEL_ID}/events` +
+              `?access_token=${encodeURIComponent(TOKEN)}`;
 
   try {
     const r = await fetch(url, {

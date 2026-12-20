@@ -20,7 +20,7 @@ New files
 To switch tracking on
 1. Done: tracking-head.js uses GTM-M7WZ75QG. Tags are configured inside GTM, not in the code
    (see the tracking plan doc).
-2. Netlify > Site configuration > Environment variables: META_PIXEL_ID, META_CAPI_TOKEN
+2. Optional: Netlify > Site configuration > Environment variables: META_CAPI_TOKEN
    (+ META_TEST_EVENT_CODE while testing only). Then trigger a redeploy.
 
 Any new page (e.g. /events-billboards/): add <script src="/tracking-head.js"></script> right after
@@ -45,5 +45,6 @@ What it contains
   set the variable "CONST - GA4 Measurement ID" and unpause the 4 GA4 tags.
 - Not yet included: Google Ads and LinkedIn (no accounts yet).
 
-Netlify environment variables for the Conversions API: META_PIXEL_ID = 1233861615882341,
+Conversions API: the Pixel ID is in the code. The function does nothing until the secret token is set.
+Optional, later (Netlify only, never in this public repo):
 META_CAPI_TOKEN = (Events Manager > Pixel > Settings > Conversions API > Generate access token).
