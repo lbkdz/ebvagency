@@ -14,7 +14,7 @@ New files
 - tracking.js: cookie banner, UTM/gclid/fbclid capture (90 days), click events
   (contact_whatsapp, contact_call, contact_email, form_open, form_start), ebvLead() helper.
 - thank-you/index.html: thank-you page (noindex), pushes thank_you_view.
-- privacy/index.html: DRAFT privacy policy. Fill in [DATE], [24 months], [REGISTERED ADDRESS]; get it reviewed.
+- privacy/index.html: privacy policy (20 Dec 2026, 24-month retention, Dubai address without street). Have it reviewed by a legal adviser when possible.
 - netlify/functions/meta-capi.js: Meta Conversions API (hashes email/phone/name server side).
 
 To switch tracking on
