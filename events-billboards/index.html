@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- EBV tracking: consent defaults + Google Tag Manager (keep first) -->
+<script src="/tracking-head.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EBV landing page UAE</title>
 <meta name="claude:search" content="Draft paid-traffic landing page for an events and billboard agency in Dubai and Paris, aimed at brand decision makers in the UAE and GCC. Visitors read the offer, see client names and case study slots, and fill in a qualifying form that leads to a thank-you page. Dark velvet red and gold look with draft notes to review.">
@@ -493,7 +495,7 @@ footer a{color:#fff;text-decoration:none}
       <label class="full">Anything else? <span class="opt">(optional)</span><textarea id="msg" name="message" placeholder="Objectives, inspiration, venue ideas…"></textarea></label>
       <label class="consent full"><input type="checkbox" id="consent" name="consent" required><span>I agree that EBV may contact me about this request, as described in the <a href="https://ebv.agency/privacy/">privacy policy</a>.</span></label>
 
-      <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="gclid"><input type="hidden" name="fbclid"><input type="hidden" name="landing_page"><input type="hidden" name="referrer">
+      <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="gclid"><input type="hidden" name="fbclid"><input type="hidden" name="first_utm_source"><input type="hidden" name="first_utm_campaign"><input type="hidden" name="landing_page"><input type="hidden" name="referrer">
 
       <p class="err full" id="err" role="alert"></p>
       <button class="btn full" type="submit" id="send">Send my brief</button>
@@ -524,8 +526,8 @@ footer a{color:#fff;text-decoration:none}
     <img src="assets/logo-white.png" alt="EBV Events &amp; Management Agency">
     <span>Born in Paris · Based in Dubai</span>
     <span><a href="tel:+971585417051" data-track="contact_call">+971 58 541 7051</a> · <a href="mailto:Sales@ebvagency.com" data-track="contact_email">Sales@ebvagency.com</a></span>
-    <span><a href="https://www.instagram.com/ebv_dubai/">Instagram</a> · <a href="https://www.linkedin.com/company/ebv-agency">LinkedIn</a> · <a href="https://ebv.agency/privacy/">Privacy policy</a></span>
-    <span class="note">Links to ebv.agency/privacy/ (draft in the tracking version of the site, live once deployed).</span>
+    <span><a href="https://www.instagram.com/ebv_dubai/">Instagram</a> · <a href="https://www.linkedin.com/company/ebv-agency">LinkedIn</a> · <a href="https://ebv.agency/privacy/">Privacy policy</a> · <a href="#" class="ebv-cookie-settings">Cookie settings</a></span>
+    <span class="note">Privacy policy at ebv.agency/privacy/ (placeholders still to fill).</span>
     <span>© 2026 EBV Agency</span>
   </div>
 </footer>
@@ -537,6 +539,7 @@ footer a{color:#fff;text-decoration:none}
 
 <button id="drafttoggle" type="button">Hide notes</button>
 
+<script src="/tracking.js"></script>
 <script>
 {
   /* ===== Config: set ENDPOINT to enable real sending (e.g. Web3Forms) ===== */
@@ -562,28 +565,16 @@ footer a{color:#fff;text-decoration:none}
     tg.textContent = c ? 'Show notes' : 'Hide notes';
   });
 
-  // Click tracking for CTAs, WhatsApp, email
-  const methods = {contact_whatsapp:'whatsapp', contact_email:'email', contact_call:'call'};
+  // Contact clicks (WhatsApp, phone, email) are tracked by /tracking.js; only page CTAs here
   const where = a => a.closest('header') ? 'header' : a.closest('footer') ? 'footer' : a.closest('.mcta') ? 'mobile_bar'
-    : (a.closest('section') || {}).id || (a.closest('section') ? a.closest('section').className.split(' ')[0] : 'page');
-  document.querySelectorAll('[data-track]').forEach(a =>
-    a.addEventListener('click', () => {
-      const o = {event: a.dataset.track, cta_location: where(a), link_text: a.textContent.trim()};
-      if (methods[a.dataset.track]) o.contact_method = methods[a.dataset.track];
-      push(o);
-    }));
-  const uid = () => (self.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
-  const e164 = v => { let d = String(v || '').replace(/[^\d+]/g, ''); if (d.startsWith('00')) d = '+' + d.slice(2); if (!d.startsWith('+')) d = d.startsWith('0') ? '+971' + d.slice(1) : '+' + d; return d; };
+    : (a.closest('section') || {}).id || 'page';
+  document.querySelectorAll('[data-track="cta_click"],[data-track="media_page_click"]').forEach(a =>
+    a.addEventListener('click', () => push({event: a.dataset.track, cta_location: where(a), link_text: a.textContent.trim()})));
+  const uid = () => window.ebvEventId ? window.ebvEventId() : 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+  const e164 = v => window.ebvPhone ? window.ebvPhone(v) : String(v || '').replace(/[^\d+]/g, '');
 
-  // Capture UTM and click IDs, keep first touch for the session
+  // UTM, gclid, fbclid are filled into the hidden fields by /tracking.js on submit
   const form = document.getElementById('leadform');
-  const qs = new URLSearchParams(location.search);
-  const keys = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid'];
-  let saved = {};
-  try { saved = JSON.parse(sessionStorage.getItem('ebv_attr') || '{}'); } catch(e) {}
-  keys.forEach(k => { if (qs.get(k) && !saved[k]) saved[k] = qs.get(k); });
-  try { sessionStorage.setItem('ebv_attr', JSON.stringify(saved)); } catch(e) {}
-  keys.forEach(k => { form.elements[k].value = saved[k] || ''; });
   form.elements.landing_page.value = location.pathname;
   form.elements.referrer.value = document.referrer;
 
@@ -610,9 +601,6 @@ footer a{color:#fff;text-decoration:none}
   form.addEventListener('change', e => { if (e.target.name === 'need') syncPlace(); });
   syncPlace();
 
-  // Start of form = engagement signal
-  let started = false;
-  form.addEventListener('focusin', () => { if (!started) { started = true; push({event:'form_start'}); } });
 
   // Lead tier: A = budget 150k+ and date set, B = 50-150k or undefined, C = under 50k
   const tierOf = b => ({'150-500k':'A','500k+':'A','50-150k':'B','tbd':'B','under-50k':'C'})[b] || 'B';
@@ -648,12 +636,18 @@ footer a{color:#fff;text-decoration:none}
         const res = await r.json();
         if (!res.success) throw new Error('send failed');
       }
-      push({event:'generate_lead', event_id: data.event_id, lead_tier: tier, value: valueOf[tier], currency:'AED',
-            industry: data.industry, budget_range: data.budget, need: data.need, city: data.city,
-            user_data: {email: data.email.trim().toLowerCase(), phone_number: e164(data.phone)}});
       try { sessionStorage.setItem('ebv_lead', JSON.stringify({name: data.name.split(' ')[0], tier})); } catch(e) {}
-      form.reset(); syncPlace();
-      location.href = CONFIG.thankYou + '?t=' + tier;
+      const go = () => { form.reset(); syncPlace(); location.href = CONFIG.thankYou + '?t=' + tier; };
+      const extra = {lead_tier: tier, industry: data.industry, budget_range: data.budget, need: data.need, city: data.city};
+      if (window.ebvLead) {
+        // generate_lead + user_data for GTM, Meta Conversions API (with consent), then redirect
+        window.ebvLead({event_id: data.event_id, form_id: 'events_billboards', service: data.need, value: valueOf[tier],
+          email: data.email, phone: data.phone, name: data.name, extra, onDone: go});
+      } else {
+        push(Object.assign({event:'generate_lead', event_id: data.event_id, form_id: 'events_billboards', value: valueOf[tier], currency:'AED',
+          user_data: {email: data.email.trim().toLowerCase(), phone_number: e164(data.phone)}}, extra));
+        go();
+      }
     } catch (x) {
       err.textContent = 'Something went wrong. Please try again or message us on WhatsApp.';
       btn.disabled = false; btn.textContent = 'Send my brief';

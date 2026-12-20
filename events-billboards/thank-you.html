@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- EBV tracking: consent defaults + Google Tag Manager (keep first) -->
+<script src="/tracking-head.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thank you · EBV Agency</title>
 <meta name="robots" content="noindex">
@@ -57,6 +59,7 @@ ol li b{color:var(--gold);font-size:20px;line-height:1.4}
   <span class="note">Thank-you page: a dedicated URL gives a clean conversion for Google Ads, Meta and GA4 (generate_lead event).</span>
 </main>
 <div class="pic" role="img" aria-label="EBV playing cards over a cocktail glass on red velvet"></div>
+<script src="/tracking.js"></script>
 <script>
 {
   if (/(^|\.)ebv\.agency$|(^|\.)ebvagency\.com$/.test(location.hostname)) document.querySelectorAll('.note').forEach(n => n.remove());
@@ -67,7 +70,7 @@ ol li b{color:var(--gold);font-size:20px;line-height:1.4}
   if (t === 'A') { document.getElementById('tierA').hidden = false; document.getElementById('book').hidden = false; }
   if (t === 'C') document.getElementById('tierC').hidden = false;
   window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({event:'thank_you_view', lead_tier: t || 'unknown'});
+  window.dataLayer.push({event:'thank_you_view', form_id:'events_billboards', lead_tier: t || 'unknown'});
 }
 </script>
 </body>
