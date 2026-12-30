@@ -632,7 +632,7 @@ footer a{color:#fff;text-decoration:none}
         </select>
       </label>
       <label>Event or campaign date<input id="date" name="event_date" type="month" required></label>
-      <label>Expected guests
+      <label><span>Expected guests <span class="opt" id="guestsopt" hidden>(optional)</span></span>
         <select id="guests" name="guests" required>
           <option value="">Select</option>
           <option>Under 50</option>
@@ -829,7 +829,9 @@ footer a{color:#fff;text-decoration:none}
 
   // Show placement choice when billboards are part of the need
   const pw = document.getElementById('placewrap');
-  const syncPlace = () => { const v = (form.querySelector('input[name=need]:checked') || {}).value || ''; pw.hidden = !/billboard/i.test(v); };
+  const syncPlace = () => { const v = (form.querySelector('input[name=need]:checked') || {}).value || ''; pw.hidden = !/billboard/i.test(v);
+    // A billboard campaign has no guests
+    const noGuests = v === 'Billboards / OOH'; form.elements.guests.required = !noGuests; document.getElementById('guestsopt').hidden = !noGuests; };
   form.addEventListener('change', e => { if (e.target.name === 'need') syncPlace(); });
   syncPlace();
 
